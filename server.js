@@ -18,6 +18,8 @@ const directoryName = path.dirname(fileName);
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
 /**
