@@ -28,7 +28,7 @@ const findUserByEmail = async (email) => {
         SELECT u.user_id, u.name, u.email, u.password_hash, r.role_name
         FROM users u
         LEFT JOIN roles r ON u.role_id = r.role_id
-        WHERE LOWER(TRIM(u.email)) = LOWER(TRIM($1)))
+        WHERE LOWER(TRIM(u.email)) = LOWER(TRIM($1))
         `;
     const queryParams = [email];
 
