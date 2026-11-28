@@ -54,7 +54,7 @@ const authenticateUser = async (email, password) => {
     }
     console.log('LOGIN DEBUG: User found.');
     console.log('LOGIN DEBUG: Hash length:', user.password_hash?.length);
-    console.log('LOGIN DEBUG: Hash prefix:', user.password_hash?.substring(0, 8));
+    console.log('LOGIN DEBUG: Hash prefix:', user.password_hash?.substring(0, 60));
 
     const passwordMatches = await verifyPassword(password, user.password_hash);
 
