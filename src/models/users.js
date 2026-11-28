@@ -27,9 +27,9 @@ const findUserByEmail = async (email) => {
     const query = `
         SELECT u.user_id, u.name, u.email, u.password_hash, r.role_name
         FROM users u
-        JOIN roles r ON u.role_id = r.role_id
-        WHERE u.email = $1
-    `;
+        LEFT JOIN roles r ON u.role_id = r.role_id
+        WHERE LOWER(TRIM(u.email)) = LOWER(TRIM($1)))
+        `;
     const queryParams = [email];
 
     const result = await db.query(query, queryParams);
@@ -49,10 +49,16 @@ const authenticateUser = async (email, password) => {
     const user = await findUserByEmail(email);
 
     if (!user) {
+        console.log('LOGIN DEBUG: User not found.');
         return null;
     }
+    console.log('LOGIN DEBUG: User found.');
+    console.log('LOGIN DEBUG: Hash length:', user.password_hash?.length);
+    console.log('LOGIN DEBUG: Hash prefix:', user.password_hash?.substring(0, 8));
 
     const passwordMatches = await verifyPassword(password, user.password_hash);
+
+    console.log('LOGIN DEBUG: Password matches:', passwordMatches);
 
     if (!passwordMatches) {
         return null;
