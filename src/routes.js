@@ -43,7 +43,8 @@ import {
     processLogout,
     requireLogin,
     requireRole,
-    showDashboard
+    showDashboard,
+    showUsersPage
 } from './controllers/users.js';
 
 const router = express.Router();
@@ -55,6 +56,9 @@ router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
+
+//Adim route for userpage
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
 
 //organization routes
 router.get('/organizations', showOrganizationsPage);

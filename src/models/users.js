@@ -68,4 +68,20 @@ const authenticateUser = async (email, password) => {
     return user;
 };
 
-export { createUser, authenticateUser };
+const getAllUsers = async () => {
+    const query = `
+        select 
+            u.name,
+            u.email,
+            r.role_name
+        from users as u
+        left join roles as r 
+            on u.role_id = r.role_id
+        order by r.role_name, u.name
+    `;
+
+    const result = await db.query(query);
+    return result.rows;
+};
+
+export { createUser, authenticateUser, getAllUsers };
