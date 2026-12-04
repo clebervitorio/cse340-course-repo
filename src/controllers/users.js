@@ -98,7 +98,7 @@ const requireRole = (role) => {
 };
 
 const showDashboard = async (req, res) => {
-    const {user} = req.session.user;
+    const user = req.session.user;
     const volunteerProjects = await getVolunteerProjectsByUserId(user.user_id);
 
     res.render('dashboard', {
