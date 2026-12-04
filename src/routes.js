@@ -47,6 +47,8 @@ import {
     showUsersPage
 } from './controllers/users.js';
 
+import { processVolunteerSignup, processVolunteerRemoval } from './controllers/volunteers.js';
+
 const router = express.Router();
 //user routes
 router.get('/', showHomePage);
@@ -91,6 +93,10 @@ router.get('/new-category', requireRole('admin'), showNewCategoryForm);
 router.post('/new-category', requireRole('admin'), categoryValidation, processNewCategoryForm);
 router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
 router.post('/edit-category/:id', requireRole('admin'), categoryValidation, processEditCategoryForm);
+
+//Route for volunteer
+router.post('/project/:projectId/volunteer', requireLogin, processVolunteerSignup);
+router.post('/project/:projectId/volunteer/remove', requireLogin, processVolunteerRemoval);
 
 //error testing route
 router.get('/test-error', testErrorPage);

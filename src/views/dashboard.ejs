@@ -11,6 +11,41 @@
         <p><a href="/users">View Registered Users</a></p>
     <% } %>
 
+    <section>
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length === 0) { %>
+            <p>You haven't signed up for any projects yet.</p>
+            <p><a href="/projects">Browse Projects</a></p>
+        <% } else { %>
+            <ul>
+                <% volunteerProjects.forEach(project => { %>
+                    <li>
+                        <h3>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                        </h3>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <%= project.date.toLocaleDateString('en-US', {
+                                dateStyle: 'long'
+                            }) %>
+                        </p>
+                        <p><strong>Location:</strong> <%= project.location %></p>
+
+                        <form action="/project/<%= project.project_id %>/volunteer/remove"
+                            method="post">
+                            <input type="hidden" name="returnTo" value="dashboard">
+                            <button type="submit">Remove My Signup</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </section>
+
 </main>
 
 <%- include('partials/footer') %>

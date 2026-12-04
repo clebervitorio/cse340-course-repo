@@ -1,9 +1,10 @@
-DROP TABLE IF EXISTS project_categories;
-DROP TABLE IF EXISTS projects;
-DROP TABLE IF EXISTS categories;
-DROP TABLE IF EXISTS organizations;
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS roles;
+-- DROP TABLE IF EXISTS project_categories;
+-- DROP TABLE IF EXISTS projects;
+-- DROP TABLE IF EXISTS categories;
+-- DROP TABLE IF EXISTS organizations;
+-- DROP TABLE IF EXISTS users;
+-- DROP TABLE IF EXISTS roles;
+-- DROP TABLE IF EXISTS project_volunteers;
 
 CREATE TABLE organization (
     organization_id SERIAL PRIMARY KEY,
@@ -49,6 +50,14 @@ CREATE TABLE users (
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ); 
+
+CREATE TABLE project_volunteers (
+    user_id INTEGER NOT NULL
+        REFERENCES users(user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL
+        REFERENCES service_projects(project_id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, project_id)
+);
 
 INSERT INTO organization
     (name, description, contact_email, logo_filename)
@@ -127,31 +136,3 @@ CREATE TABLE users (
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
--- Optional verification: run this block manually in pgAdmin.
--- ROLLBACK removes the test record without changing existing users.
-/*
-BEGIN;
-
-INSERT INTO users (name, email, password_hash, role_id)
-SELECT 'testuser', 'test@example.com', 'placeholder_hash', role_id
-FROM roles
-WHERE role_name = 'user';
-
-SELECT u.user_id, u.name, u.email, r.role_name, r.role_description
-FROM users AS u
-JOIN roles AS r ON u.role_id = r.role_id
-WHERE u.email = 'test@example.com';
-
-DELETE FROM users WHERE email = 'test@example.com';
-
-ROLLBACK;
-*/
-
-INSERT INTO roles (role_name, role_description) VALUES 
-    ('user', 'Standard user with basic access'),
-    ('admin', 'Administrator with full system access');
-
-INSERT INTO users (name, email, password_hash, role_id) VALUES
-    ('Star Trek Fan', 'startrekfan@gmail.com', 'Abcd1234!', 1),
-    ('Star Wars Fan', 'starwarsfan@gmail.com', 'Abcd1234#', 2);
